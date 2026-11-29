@@ -18,8 +18,8 @@ Der Abschnitt des Assistenten enthält:
 
 Beginnt ein **neues Vorhaben** (das Projekt hat noch keine Memos dazu, oder der Plan steht vor der ersten Phase), fragt der Assistent zuerst im Auswahlwerkzeug: „Kennst du den Workflow?“ Optionen:
 
+- „Kurz erklären (Empfohlen)“: Der Assistent gibt die Kurzinformation aus seinem Abschnitt und fragt dann weiter.
 - „Ja, los geht's“
-- „Kurz erklären (Empfohlen, wenn neu)“: Der Assistent gibt die Kurzinformation aus seinem Abschnitt und fragt dann weiter.
 - „Diskutieren“: Die Frage bleibt offen (Regel *Weiter*).
 
 In einer späteren Session desselben Vorhabens fragt er nicht wieder.
