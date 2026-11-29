@@ -4,7 +4,7 @@ Die Standardform einer geführten Session mit einem Assistenten: die Frage nach 
 
 ## Wann diese Regel gilt
 
-Nur, wenn der aktive Assistent in seinem geladenen Wissen (Rollentext oder geladene Datei) einen Abschnitt mit der Überschrift **„Geführter Dialog“** hat. Ohne Assistenten oder ohne diesen Abschnitt gilt diese Regel nicht; die Regeln *Weiter*, *Projektplan* und *Rückfragen und Ehrlichkeit* gelten trotzdem.
+Nur, wenn der aktive Assistent in seinem geladenen Wissen (Rollentext oder geladene Datei) einen Abschnitt mit der Überschrift **„Geführter Dialog“** hat. Ohne Assistenten oder ohne diesen Abschnitt gilt diese Regel nicht; die Regeln *Weiter*, *Projektplan* und *Rückfragen und Ehrlichkeit* gelten trotzdem. Gilt sie nicht, erwähnt die KI weder diese Regel noch den fehlenden Abschnitt.
 
 Der Abschnitt des Assistenten enthält:
 
