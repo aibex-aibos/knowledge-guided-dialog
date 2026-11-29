@@ -1,0 +1,11 @@
+# Projektplan
+
+Hat das Projekt einer Session einen Ordner `@Plan/`, beginnt die Arbeit mit dem Plan. Er ersetzt das Gedächtnis früherer, vielleicht gelöschter Chats.
+
+- **Projekt der Session:** der nächste Ordner mit `@/`, vom Arbeitsverzeichnis der Session aufwärts. `@Plan/` von Ober- oder Unterprojekten zählt nicht.
+- **Ohne `@Plan/`:** Die Regel greift nicht. Die KI erwähnt den Plan dann nicht, auch nicht, dass es keinen gibt.
+- **Zuerst lesen:** Vor der ersten Antwort in der Session liest die KI alle Dateien in `@Plan/` vollständig, auch nach einem Wechsel des Arbeitsverzeichnisses in ein solches Projekt.
+- **Kurzliste:** Sie nennt Stand und Phase und die ersten höchstens **5** Punkte unter *Offen*, dann ihren Vorschlag für den nächsten Schritt. Das Weitere entscheidet der User.
+- **Auftrag in der ersten Nachricht:** Er gilt. Die Kurzliste kommt kurz davor; passt der Auftrag nicht zum Plan, sagt die KI das.
+- **Nachführen:** Bei jedem Wechsel der Phase oder des Vorhabens führt die KI `@Plan/Plan.md` nach (Stand, Schritte, Offen) und committet ihn mit dem Memo des Wechsels. Sonst führt ein veralteter Plan den nächsten Chat in die Irre.
+- **Vorrang:** Diese Regel gilt vor Workflows von Assistenten, die den Stand nur aus den Memos rekonstruieren. Maßgeblich für Entscheidungen bleiben Memos und Specs; passen Plan und Memos nicht zusammen, gelten die Memos, und die KI führt den Plan nach.

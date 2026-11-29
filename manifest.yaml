@@ -1,0 +1,9 @@
+name: knowledge-guided-dialog
+version: 0.1.0
+type: knowledge
+description: "Geführter Dialog — Standardform einer geführten Session: Workflow-Frage, Startup mit Plan und Tickets, Regel Weiter, Rückfragen und Ehrlichkeit, Cleanup am Ende"
+requires:
+  aibos: ">=0.7.1,<0.8"
+contents:
+  knowledge: true
+license: Apache-2.0
