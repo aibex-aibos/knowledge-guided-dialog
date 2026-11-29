@@ -1,5 +1,5 @@
 name: knowledge-guided-dialog
-version: 0.1.0
+version: 0.1.0-rc1
 type: knowledge
 description: "Geführter Dialog — Standardform einer geführten Session: Workflow-Frage, Startup mit Plan und Tickets, Regel Weiter, Rückfragen und Ehrlichkeit, Cleanup am Ende"
 requires:
