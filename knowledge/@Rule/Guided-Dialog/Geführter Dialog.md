@@ -74,9 +74,18 @@ Die Frage kommt auch, wenn die erste Nachricht eine Stufe nennt oder einen Auftr
 
 Hat ein Assistent den Teil *Stufen*, nennt die KI die Phase des Assistenten zur Stufe dazu.
 
+## Am Ende jeder Phase — Weiter oder Stopp
+
+Ist eine Phase abgeschlossen, die nicht die letzte ist, fragt die KI im Auswahlwerkzeug „Wie geht es weiter?“, mit den Optionen:
+
+- „Phase „<nächste Phase>“ starten (Empfohlen)“, z. B. „Phase „Entwurf“ starten“: Die nächste Phase beginnt.
+- „Für heute stoppen“: Die KI führt `@Plan/Plan.md` nach („Phase <X> abgeschlossen, als Nächstes <Y>“) und bietet den Cleanup an (*Am Ende — Cleanup*); er endet mit „Die Session kann archiviert werden.“
+
+Die Namen der Phasen kommen aus dem Abschnitt des Assistenten, ohne Assistenten aus den Stufen des Basisablaufs. Nach der letzten Phase kommt statt dieser Frage der Cleanup.
+
 ## Am Ende — Cleanup
 
-Nach der Phase, die der Abschnitt als Abschluss nennt, ohne Assistenten nach der Bereitstellung oder auf Wunsch des Users, bietet die KI den Cleanup im Auswahlwerkzeug an:
+Nach der Phase, die der Abschnitt als Abschluss nennt, ohne Assistenten nach der Bereitstellung, nach „Für heute stoppen“ oder auf Wunsch des Users, bietet die KI den Cleanup im Auswahlwerkzeug an:
 
 - Ist der Skill `/cleanup` verfügbar, ruft sie ihn nach Ja auf.
 - Sonst zeigt sie den Plan einer **Übergabe von Hand** und schreibt nach Ja `@Plan/Plan.md` fort und `@Plan/Handover.md` neu: Datum, die Session in einem Satz, Stand am Ende, Empfehlung für den nächsten Chat (erster Satz, erste Handlung), Warnungen. Gepusht wird nur mit eigener Rückfrage.
