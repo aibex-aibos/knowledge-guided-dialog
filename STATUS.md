@@ -14,3 +14,4 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☑ | ohne Befund (Memo 44) |
 | 9 | Release-Kandidat `v0.2.0-rc1` | ☑ | Manifest `0.2.0-rc1`, Tag `v0.2.0-rc1` (lokal) |
 | 10 | Korrekturen nach der Abnahme rc1 | ☑ | B9, B11–B14, B16 in *Geführter Dialog* und *Projektplan* (Memo 48) |
+| 11 | Release-Kandidat `v0.2.0-rc2` | ☑ | Manifest `0.2.0-rc2`, Tag `v0.2.0-rc2` (lokal) |
