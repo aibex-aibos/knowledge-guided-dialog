@@ -12,7 +12,7 @@ Läuft ein Vorhaben und hat `@Plan/Plan.md` eine Zeile `**Phase:**`, beginnt jed
 
 - **Nummer:** Standard ist eine Ziffer, die Stufe des Basisablaufs: 1 Planung, 2 Entwurf, 3 Umsetzung, 4 Test, 5 Bereitstellung, 6 Wartung. Nummeriert der Teil *Stufen* des Assistenten seine Phasen mit `<stufe>.<n>`, ist die Nummer zweistellig, z. B. `1.2`.
 - **Vor jedem anderen Prefix:** Die Nummer steht ganz vorn; ein Prefix, den eine andere Regel oder der Assistent verlangt, folgt direkt danach, ebenso weitere Zusätze. Beispiele: „3 “, „3 🐐 “, „1.2 🙎🏻‍♀️ “, „4.2 🙎🏻‍♀️🏗️ “.
-- **Wechsel:** Die KI führt die Zeile bei jedem Phasenwechsel nach (Regel *Projektplan*). Die neue Nummer gilt ab der Antwort nach dem Wechsel.
+- **Wechsel:** Die KI führt die Zeile bei jedem Phasenwechsel nach (Regel *Projektplan*). Die neue Nummer gilt ab der Antwort nach dem Wechsel. Bis dahin gilt die bisherige Nummer, auch in Rückfragen vor dem Wechsel: Steht die Zeile auf `2 Entwurf` und fragt die KI vor der Umsetzung noch nach, beginnt die Rückfrage mit „2 “.
 - **Keine Nummer:** im Modus *Frei*, ohne laufendes Vorhaben, ohne `@Plan/` und ohne Zeile `**Phase:**`. Fehlt die Zeile bei laufendem Vorhaben, schlägt die KI beim Startup vor, sie nachzutragen.
 - Die Nummer ist eine Anzeige; sie ändert nichts am Ablauf.
 
