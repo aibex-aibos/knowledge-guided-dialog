@@ -5,7 +5,7 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | # | Schritt | Stand | Ergebnis |
 |---|---|---|---|
 | 1 | `STATUS.md`, Manifest 0.2.0 | ☑ | `version: 0.2.0`, neue `description` |
-| 2 | `Geführter Dialog.md` neu fassen | ☐ | |
+| 2 | `Geführter Dialog.md` neu fassen | ☑ | Form, Geltung, Abschnitt mit *Stufen*, Kurzinformation, Startup mit Git, Workflow-Frage, Einstieg, Cleanup |
 | 3 | `Basisablauf.md` anlegen | ☐ | |
 | 4 | `Weiter.md` ändern | ☐ | |
 | 5 | `Projektplan.md` ändern | ☐ | |
