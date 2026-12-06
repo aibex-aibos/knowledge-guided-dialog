@@ -1,17 +1,18 @@
 # knowledge-guided-dialog
 
-Wissenspaket von AIbex AIBOS, Version 0.1.0: **Geführter Dialog**, die Standardform einer geführten Session. Jeder Assistent kann diese Form nutzen und liefert nur seinen Inhalt dazu.
+Wissenspaket von AIbex AIBOS, Version 0.2.0: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
 
 ## Inhalt
 
-Vier Regeln in `knowledge/@Rule/Guided-Dialog/`. Sie werden nach dem Holen geladen, als lägen sie in `@/@Rule/` des Masterspace (Spec 06, K6).
+Fünf Regeln in `knowledge/@Rule/Guided-Dialog/`. Sie werden nach dem Holen geladen, als lägen sie in `@/@Rule/` des Masterspace (Spec 06, K6). Liegt das Paket in der Kette mehrfach, gilt das nächstgelegene.
 
 | Regel | gilt | Inhalt |
 |---|---|---|
-| *Geführter Dialog* | wenn der Assistent einen Abschnitt „Geführter Dialog“ hat | Workflow-Frage zu Beginn eines Vorhabens, Startup mit Ticket-Angebot, Cleanup am Ende |
-| *Weiter* | immer | Fragepakete Frage für Frage, „Diskutieren“ wartet, Bedeutung und Grenzen von „weiter“ |
+| *Geführter Dialog* | immer; Workflow-Frage und Einstieg bei einem neuen Vorhaben | Startup mit Git, Plan und Tickets; Workflow-Frage; „Wo steigst du ein?“; Cleanup am Ende |
+| *Basisablauf* | wenn der Mittelteil dem Basisablauf folgt | sechs Stufen, vorausgesetzte Artefakte, Einschieben, ein Vorhaben je Projekt |
+| *Weiter* | immer | Fragepakete Frage für Frage, Führung übernehmen über die Chatzeile, Bedeutung und Grenzen von „weiter“ |
 | *Projektplan* | in Projekten mit `@Plan/` | Plan zuerst lesen, Kurzliste mit höchstens 5 Punkten, Plan nachführen |
-| *Rückfragen und Ehrlichkeit* | immer | Plan zeigen und fragen, Auswahlwerkzeug, nichts erfinden, Quelle nennen |
+| *Rückfragen und Ehrlichkeit* | immer | Plan zeigen und fragen, Auswahlwerkzeug, Schalter `verbose` und `yes`, nichts erfinden, Quelle nennen |
 
 ## Voraussetzung
 
@@ -22,6 +23,30 @@ AIBOS ≥ 0.7.1 (für `aibos --ticket`), Vault an AIBOS gebunden. Die Skills `im
 ```bash
 aibos --fetch knowledge-guided-dialog
 ```
+
+## Basisablauf und Artefakte
+
+| Stufe | erzeugt |
+|---|---|
+| Planung | `@Plan/Intent.md` |
+| Entwurf | `@Plan/Spec.md` |
+| Umsetzung | Ergebnis in `@Result/` mit `@Result/Result.md` (bei einem Paket in `@Package/`) |
+| Test | `@Plan/Report.md` |
+| Bereitstellung | ausgerolltes Ergebnis |
+| Wartung | Vorschlag einer Wartungsaktion |
+
+Jede Stufe außer Planung und Wartung setzt das freigegebene Artefakt der vorigen voraus (`**Status:** Freigegeben` im Kopf); fehlt es, schiebt der Dialog die Stufe davor ein. Memos werden nie geändert, Artefakte ersetzt und versioniert.
+
+## Schalter
+
+Eine Regel `Geführter Dialog — Schalter.md` in `@/@Rule/` eines Masterspace schaltet die Rückfragen um; die Regel, die dem Projekt am nächsten liegt, gilt:
+
+```
+verbose: aus
+yes: an
+```
+
+`verbose` (Default an) zeigt Pläne und Einzelheiten. `yes` (Default aus) erlaubt lokale, umkehrbare Schritte ohne Rückfrage; Pushen, Veröffentlichen, Löschen und eine neue Stufe brauchen immer ein eigenes Ja.
 
 ## Für Assistenten: der Abschnitt „Geführter Dialog“
 
@@ -38,13 +63,17 @@ Freigabe baue und prüfe ich das Ergebnis.
 Umsetzung, Abnahme, Rückblick, Abschluss
 
 **Abschluss:** Abschluss
+
+**Stufen** (optional): Einstieg bis Bewertung = Planung; Spezifikation
+und Freigabe = Entwurf, Spec in `@Spec/`; Umsetzung = Umsetzung;
+Abnahme = Test
 ```
 
-Ohne diesen Abschnitt gelten nur *Weiter*, *Projektplan* und *Rückfragen und Ehrlichkeit*.
+Ohne diesen Abschnitt gilt der Inhalt des Pakets: seine Kurzinformation zum Basisablauf und die Stufen ohne Zuordnung.
 
 ## Herkunft
 
-Entstanden aus der Arbeit an AIbex AIBOS und der Assistentin Anja; die Regeln haben sich dort in vielen geführten Sessions bewährt.
+Entstanden aus der Arbeit an AIbex AIBOS und der Assistentin Anja; die Regeln haben sich dort in vielen geführten Sessions bewährt. Der Basisablauf lehnt sich schlank an den SDLC-Ablauf des Anthropic-Playbooks an.
 
 ## Lizenz
 
