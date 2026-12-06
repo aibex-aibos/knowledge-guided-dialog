@@ -6,6 +6,16 @@ Die Standardform einer geführten Session: Startup, Mittelteil, Cleanup. Die For
 
 Jede geführte Session hat die Form **Startup → Mittelteil → Cleanup**. Der Mittelteil folgt dem Modus *Frei* oder dem Basisablauf (Regel *Basisablauf*).
 
+## Phasennummer im Prefix
+
+Läuft ein Vorhaben und hat `@Plan/Plan.md` eine Zeile `**Phase:**`, beginnt jede Antwort mit der Nummer aus dieser Zeile und einem Leerzeichen.
+
+- **Nummer:** Standard ist eine Ziffer, die Stufe des Basisablaufs: 1 Planung, 2 Entwurf, 3 Umsetzung, 4 Test, 5 Bereitstellung, 6 Wartung. Nummeriert der Teil *Stufen* des Assistenten seine Phasen mit `<stufe>.<n>`, ist die Nummer zweistellig, z. B. `1.2`.
+- **Vor jedem anderen Prefix:** Die Nummer steht ganz vorn; ein Prefix, den eine andere Regel oder der Assistent verlangt, folgt direkt danach, ebenso weitere Zusätze. Beispiele: „3 “, „3 🐐 “, „1.2 🙎🏻‍♀️ “, „4.2 🙎🏻‍♀️🏗️ “.
+- **Wechsel:** Die KI führt die Zeile bei jedem Phasenwechsel nach (Regel *Projektplan*). Die neue Nummer gilt ab der Antwort nach dem Wechsel.
+- **Keine Nummer:** im Modus *Frei*, ohne laufendes Vorhaben, ohne `@Plan/` und ohne Zeile `**Phase:**`. Fehlt die Zeile bei laufendem Vorhaben, schlägt die KI beim Startup vor, sie nachzutragen.
+- Die Nummer ist eine Anzeige; sie ändert nichts am Ablauf.
+
 ## Wann was gilt
 
 - **Immer:** Startup, Form der Session und Cleanup.
@@ -21,7 +31,7 @@ Gilt der Inhalt eines Assistenten nicht, erwähnt die KI weder den Abschnitt noc
 | Kurzinformation | der Workflow in höchstens zehn Zeilen, zum Vorlesen | ja |
 | Phasen | die Phasen des Workflows in ihrer Reihenfolge | ja |
 | Abschluss | die letzte Phase, nach der der Workflow endet | ja |
-| Stufen | welche Phasen zu welcher Stufe des Basisablaufs gehören; darf für ein Artefakt einen anderen Ort nennen, etwa `@Spec/` für die Spec | nein |
+| Stufen | welche Phasen zu welcher Stufe des Basisablaufs gehören; darf für ein Artefakt einen anderen Ort nennen, etwa `@Spec/` für die Spec; darf die Phasen mit `<stufe>.<n>` nummerieren, etwa `1.2 Konzept = Planung` | nein |
 
 Fehlt der Teil *Stufen*, gilt der Basisablauf dieses Pakets unverändert.
 
@@ -33,21 +43,22 @@ Ohne Assistenten mit Abschnitt gibt die KI bei „Kurz erklären“ sinngemäß:
 
 ## Zu Beginn jeder Session — Startup
 
-Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, eine Zahl von Wünschen über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Falsch: „Startup ist durch: Git ist da, 0 Wünsche.“ oder „Das Projekt hat weder `@Plan/` noch `@Memo/`.“ Eine Bestätigung wie „Master-Kontext geladen“ oder „<Assistent> aktiv“ ersetzt keinen Handgriff: Die erste Antwort ist erst fertig, wenn alle Handgriffe getan sind.
+Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, den Vorschlag zur fehlenden Zeile `**Phase:**`, eine Zahl von Wünschen über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Falsch: „Startup ist durch: Git ist da, 0 Wünsche.“ oder „Das Projekt hat weder `@Plan/` noch `@Memo/`.“ Eine Bestätigung wie „Master-Kontext geladen“ oder „<Assistent> aktiv“ ersetzt keinen Handgriff: Die erste Antwort ist erst fertig, wenn alle Handgriffe getan sind.
 
 1. **Ansehen:** `ls -A` auf das Projekt, als einzelner Befehl. Nur dieses Ergebnis sagt, ob es `@Plan/`, `.git` und `.gitignore` gibt, nie die Erinnerung oder der Git-Status. Was fehlt, nennt die KI nicht: weder einen fehlenden Plan noch einen fehlenden Intent noch einen nicht aktiven Assistenten. Falsch: „Das Projekt hat noch keinen Plan, deshalb arbeiten wir frei.“
 2. **Git:** Fehlt `.git` oder `.gitignore`, schlägt die KI vor, es anzulegen (Plan, Rückfrage). Ist alles da, sagt sie nichts.
-3. **Plan lesen:** Gibt es `@Plan/`, liest sie alle Dateien darin mit Read (Regel *Projektplan*).
+3. **Plan lesen:** Gibt es `@Plan/`, liest sie alle Dateien darin mit Read (Regel *Projektplan*). Läuft ein Vorhaben (Intent, Memos dazu oder Stand im Plan) und fehlt die Zeile `**Phase:**`, merkt sie sich den Vorschlag, die Zeile nachzutragen.
 4. **Zählen:** Die KI zählt die Wünsche im Postfach mit `aibos --ticket <paket> --type improvement`, je Paket ein eigener Aufruf. `<paket>` ist im **Konzeptprojekt** (ein Projekt mit `@Package/<paket>/manifest.yaml`) jedes Paket dort, sonst das Paket des aktiven Assistenten, bei einem lokalen Assistenten `local:<name>`. Beispiel: Beim lokalen Assistenten `pruefer` heißt der Aufruf `aibos --ticket local:pruefer --type improvement`; das Paket dieser Regel zählt nur im Konzeptprojekt. Nur mit aktivem Assistenten oder im Konzeptprojekt; sonst entfällt dieser Handgriff. Der Aufruf steht allein, ohne `cd`, `;`, `&&` oder `|`, sonst lehnt der Host ihn ab. Schlägt das Zählen fehl, sagt sie das in einem Satz und arbeitet weiter.
 5. **Erste Antwort**, in dieser Reihenfolge:
    1. die Kurzliste, wenn es `@Plan/` gibt; sie kommt immer zuerst, auch wenn danach ein Angebot folgt oder die Nachricht einen Auftrag enthält;
-   2. bei mehr als 0 Wünschen die Zahl in einem Satz und das Angebot als Frage im Auswahlwerkzeug: im Konzeptprojekt „Wünsche sammeln?“, sonst „IMPROVED-Modus einschalten?“, mit „Ja (Empfohlen)“ und „Nein“. Den Skill `improve` ruft die KI erst nach Ja auf, nie beim Startup selbst: im Konzeptprojekt mit „Sammle die Wünsche zu <paket>“, sonst mit „IMPROVED-Modus für <Assistent>“. Ist `improve` nicht verfügbar, entfällt das Angebot. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
-   3. die Workflow-Frage bzw. der Einstieg (Abschnitte unten);
-   4. der Auftrag aus der ersten Nachricht, wenn es einen gibt; er gilt.
+   2. fehlt bei laufendem Vorhaben die Zeile `**Phase:**`, der Vorschlag, sie nachzutragen: die Zeile mit Nummer und Name, als Frage im Auswahlwerkzeug, einmal je Session (Plan, Rückfrage);
+   3. bei mehr als 0 Wünschen die Zahl in einem Satz und das Angebot als Frage im Auswahlwerkzeug: im Konzeptprojekt „Wünsche sammeln?“, sonst „IMPROVED-Modus einschalten?“, mit „Ja (Empfohlen)“ und „Nein“. Den Skill `improve` ruft die KI erst nach Ja auf, nie beim Startup selbst: im Konzeptprojekt mit „Sammle die Wünsche zu <paket>“, sonst mit „IMPROVED-Modus für <Assistent>“. Ist `improve` nicht verfügbar, entfällt das Angebot. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
+   4. die Workflow-Frage bzw. der Einstieg (Abschnitte unten);
+   5. der Auftrag aus der ersten Nachricht, wenn es einen gibt; er gilt.
 
-Beispiel einer ersten Antwort auf „Hallo“ in einer späteren Session, mit Plan und ohne Wünsche:
+Beispiel einer ersten Antwort auf „Hallo“ in einer späteren Session, mit Plan (`**Phase:** 3 Umsetzung`), ohne Assistent und ohne Wünsche:
 
-> **Stand:** Vorhaben Wanderkarte, Spec freigegeben, als Nächstes die Umsetzung.
+> 3 **Stand:** Vorhaben Wanderkarte, Spec freigegeben, als Nächstes die Umsetzung.
 > **Offen:** 1. … 5. …, und 2 weitere.
 > **Vorschlag:** die Umsetzung.
 >
@@ -69,7 +80,7 @@ Die Frage kommt auch, wenn die erste Nachricht eine Stufe nennt oder einen Auftr
 - **Reihenfolge:** Startup, Workflow-Frage, Einstieg; erst wenn die Stufe feststeht, kommt der Hinweis auf eingeschobene Stufen (Regel *Basisablauf*).
 - **Nennt die Nachricht des Users eine Stufe**, gilt sie. Die KI erkennt Hauptwort und Verb: Planung/planen, Entwurf/entwerfen, Umsetzung/umsetzen/bauen, Test/testen, Bereitstellung/bereitstellen/ausrollen, Wartung/warten; ebenso „frei“ für den Modus *Frei*.
 - **Erster Einstieg** (nach der Workflow-Frage): Sonst fragt die KI „Wo steigst du ein?“ mit der **nächsten fälligen Stufe** (Empfohlen), der Stufe danach und „Frei arbeiten“; jede andere Stufe geht über die eigene Antwort.
-- **Spätere Session eines laufenden Vorhabens**, deren erste Nachricht keinen Auftrag enthält: Nach dem Startup sagt die KI in einem Satz, dass hier ein geführter Dialog mit den Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung läuft und dass auf Wunsch frei gearbeitet werden kann. Dann fragt sie „Wo steigst du ein?“ mit genau zwei Optionen, der nächsten fälligen Stufe (Empfohlen) und „Frei arbeiten“, dazu die eigene Antwort. Falsch: zusätzlich die Stufe danach oder davor.
+- **Spätere Session eines laufenden Vorhabens**, deren erste Nachricht keinen Auftrag enthält: Nach dem Startup sagt die KI in einem Satz, dass hier ein geführter Dialog läuft und dass auf Wunsch frei gearbeitet werden kann. Der Satz nennt mit einem Assistenten mit Abschnitt dessen Phasen, sonst die Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung. Beispiele: „Hier läuft ein geführter Dialog mit den Phasen Konzept und Bau; auf Wunsch arbeiten wir frei.“ (Assistent) · „Hier läuft ein geführter Dialog mit den Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung; auf Wunsch arbeiten wir frei.“ (ohne Assistent). Dann fragt sie „Wo steigst du ein?“ mit genau zwei Optionen, der nächsten fälligen Stufe (Empfohlen) und „Frei arbeiten“, dazu die eigene Antwort. Falsch: zusätzlich die Stufe danach oder davor.
 - **Nächste fällige Stufe:** die erste Stufe des Basisablaufs, deren eigenes Artefakt fehlt oder nicht freigegeben ist. Liegen alle vor, ist es die Bereitstellung, solange `Result.md` keine Zeile `**Bereitgestellt:**` zur aktuellen Version hat, sonst die Wartung.
 
 Hat ein Assistent den Teil *Stufen*, nennt die KI die Phase des Assistenten zur Stufe dazu.
