@@ -22,3 +22,4 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 16 | Korrektur nach der Abnahme rc4 | ☑ | B21: erst Kurzliste und Satz als Text, dann `improve` (Memo 56) |
 | 17 | Release-Kandidat `v0.2.0-rc5` | ☑ | Manifest `0.2.0-rc5`, Tag `v0.2.0-rc5` (lokal) |
 | 18 | Korrektur nach der Abnahme rc5 | ☑ | B21: Angebot als Frage, `improve` erst nach Ja (Memo 58) |
+| 19 | Release-Kandidat `v0.2.0-rc6` | ☑ | Manifest `0.2.0-rc6`, Tag `v0.2.0-rc6` (lokal) |
