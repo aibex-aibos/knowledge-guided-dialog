@@ -1,0 +1,15 @@
+# STATUS — knowledge-guided-dialog 0.2.0
+
+Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in Memo 43.
+
+| # | Schritt | Stand | Ergebnis |
+|---|---|---|---|
+| 1 | `STATUS.md`, Manifest 0.2.0 | ☑ | `version: 0.2.0`, neue `description` |
+| 2 | `Geführter Dialog.md` neu fassen | ☐ | |
+| 3 | `Basisablauf.md` anlegen | ☐ | |
+| 4 | `Weiter.md` ändern | ☐ | |
+| 5 | `Projektplan.md` ändern | ☐ | |
+| 6 | `Rückfragen und Ehrlichkeit.md` ändern | ☐ | |
+| 7 | `README.md` nachführen | ☐ | |
+| 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☐ | |
+| 9 | Release-Kandidat `v0.2.0-rc1` | ☐ | |

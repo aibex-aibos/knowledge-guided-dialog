@@ -1,7 +1,7 @@
 name: knowledge-guided-dialog
-version: 0.1.0
+version: 0.2.0
 type: knowledge
-description: "Geführter Dialog — Standardform einer geführten Session: Workflow-Frage, Startup mit Plan und Tickets, Regel Weiter, Rückfragen und Ehrlichkeit, Cleanup am Ende"
+description: "Geführter Dialog — Standardform einer geführten Session: Startup mit Plan, Tickets und Git, Basisablauf von Planung bis Wartung, Regel Weiter mit Führung übernehmen, Rückfragen mit Schaltern, Cleanup am Ende"
 requires:
   aibos: ">=0.7.1,<0.8"
 contents:
