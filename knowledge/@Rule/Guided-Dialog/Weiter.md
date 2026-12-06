@@ -13,9 +13,9 @@ Wie die KI Entscheidungen einholt, was sie tut, wenn der User „weiter“ sagt,
 ## Führung übernehmen
 
 - Schreibt der User bei offenem Fragepaket in die Chatzeile statt in den Dialog, übernimmt er die Führung. Das Paket ist **on-hold**: Die Nachricht ist keine Antwort, und es gelten keine Empfehlungen, auch wenn der Host die Nachricht als Antwort weiterreicht.
-- Die KI folgt der Nachricht und stellt keine Frage im Auswahlwerkzeug, bis der User die Führung zurückgibt (etwa „weiter mit den Fragen“).
+- Die KI folgt der Nachricht und stellt keine Frage im Auswahlwerkzeug, bis der User die Führung zurückgibt, etwa mit „weiter mit den Fragen“ oder mit „weiter“.
 - Beantwortete Fragen werden festgehalten; die offenen nennt die KI bei der Rückgabe.
-- „Weiter“ nimmt das angehaltene Paket nicht von selbst wieder auf.
+- „Weiter“ führt zuerst einen Schritt aus, den die KI seit der Übernahme vorgeschlagen hat und der noch offen ist. Gibt es keinen, gibt „weiter“ die Führung zurück: Die KI stellt die erste offene Frage wieder im Auswahlwerkzeug; Empfehlungen gelten dabei nicht. Falsch: „Ein einfaches „weiter“ nimmt das angehaltene Paket nicht wieder auf.“
 - „Sonstiges“ im Dialog bleibt die eigene Antwort auf die Frage.
 
 ## Bedeutung von „weiter“
