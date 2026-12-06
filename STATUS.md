@@ -9,7 +9,7 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 3 | `Basisablauf.md` anlegen | ☑ | Stufen, Einschieben, Veraltet, Artefakte, Memos gegen Artefakte, andere Orte, Vorhaben, Ordner |
 | 4 | `Weiter.md` ändern | ☑ | ohne „Diskutieren“, *Führung übernehmen*, neue Phase gilt für jede Stufe |
 | 5 | `Projektplan.md` ändern | ☑ | Kurzliste ohne Namen, mit Gegenbeispiel |
-| 6 | `Rückfragen und Ehrlichkeit.md` ändern | ☐ | |
+| 6 | `Rückfragen und Ehrlichkeit.md` ändern | ☑ | R3 mit `yes`, Liste nur bei technischer Ablehnung, Abschnitt *Schalter* |
 | 7 | `README.md` nachführen | ☐ | |
 | 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☐ | |
 | 9 | Release-Kandidat `v0.2.0-rc1` | ☐ | |
