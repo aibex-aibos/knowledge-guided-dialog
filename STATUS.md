@@ -13,3 +13,4 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 7 | `README.md` nachführen | ☑ | fünf Regeln, Basisablauf, Schalter mit Beispiel, Abschnitt mit Teil *Stufen* |
 | 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☑ | ohne Befund (Memo 44) |
 | 9 | Release-Kandidat `v0.2.0-rc1` | ☑ | Manifest `0.2.0-rc1`, Tag `v0.2.0-rc1` (lokal) |
+| 10 | Korrekturen nach der Abnahme rc1 | ☑ | B9, B11–B14, B16 in *Geführter Dialog* und *Projektplan* (Memo 48) |
