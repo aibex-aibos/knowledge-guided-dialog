@@ -11,5 +11,5 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 5 | `Projektplan.md` ändern | ☑ | Kurzliste ohne Namen, mit Gegenbeispiel |
 | 6 | `Rückfragen und Ehrlichkeit.md` ändern | ☑ | R3 mit `yes`, Liste nur bei technischer Ablehnung, Abschnitt *Schalter* |
 | 7 | `README.md` nachführen | ☑ | fünf Regeln, Basisablauf, Schalter mit Beispiel, Abschnitt mit Teil *Stufen* |
-| 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☐ | |
+| 8 | Prüfung mit `anja-pruefen`, Abgleich mit Spec 02 | ☑ | ohne Befund (Memo 44) |
 | 9 | Release-Kandidat `v0.2.0-rc1` | ☐ | |
