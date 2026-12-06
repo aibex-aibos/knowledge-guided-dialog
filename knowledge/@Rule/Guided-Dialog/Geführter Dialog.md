@@ -33,15 +33,27 @@ Ohne Assistenten mit Abschnitt gibt die KI bei „Kurz erklären“ sinngemäß:
 
 ## Zu Beginn jeder Session — Startup
 
-Der Startup läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, eine Zahl von Wünschen über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Richtig: Die Antwort beginnt mit der Kurzliste. Falsch: „Startup ist durch: Git ist da, 0 Wünsche.“ oder „Die Workflow-Frage entfällt.“
+Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, eine Zahl von Wünschen über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Falsch: „Startup ist durch: Git ist da, 0 Wünsche.“ oder „Das Projekt hat weder `@Plan/` noch `@Memo/`.“ Eine Bestätigung wie „Master-Kontext geladen“ oder „<Assistent> aktiv“ ersetzt keinen Handgriff: Die erste Antwort ist erst fertig, wenn alle Handgriffe getan sind.
 
-1. **Git:** Die KI prüft, ob das Projekt ein Git-Repo mit `.gitignore` ist. Fehlt etwas, schlägt sie vor, es anzulegen (Plan, Rückfrage). Ist alles da, sagt sie nichts.
-2. **Kurzliste:** nach der Regel *Projektplan*, wenn das Projekt `@Plan/` hat.
-3. **Ticket-Angebot:** Die KI zählt die Wünsche im Postfach mit `aibos --ticket <paket> --type improvement`, je Paket ein eigener Aufruf. `<paket>` ist im **Konzeptprojekt** (ein Projekt mit `@Package/<paket>/manifest.yaml`) jedes Paket dort, sonst das Paket des aktiven Assistenten, bei einem lokalen Assistenten `local:<name>`. Nur mit aktivem Assistenten oder im Konzeptprojekt; sonst entfällt dieser Schritt. Der Aufruf steht allein, ohne `cd`, `;`, `&&` oder `|`, sonst lehnt der Host ihn ab.
-   - Bei 0 sagt sie nichts.
-   - Sonst nennt sie die Zahl in einem Satz und ruft danach den Skill `improve` auf: im Konzeptprojekt mit „Sammle die Wünsche zu <paket>“, sonst mit „IMPROVED-Modus für <Assistent>“. Ist `improve` nicht verfügbar, entfällt das Angebot.
-   - Das geschieht einmal je Session. Lehnt der User ab, fragt sie in dieser Session nicht wieder. Schlägt das Zählen fehl, sagt sie das in einem Satz und arbeitet weiter.
-4. **Auftrag:** Steht in der ersten Nachricht ein Auftrag, gilt er; Startup, Workflow-Frage und Einstieg kommen kurz davor.
+1. **Ansehen:** `ls -A` auf das Projekt, als einzelner Befehl. Nur dieses Ergebnis sagt, ob es `@Plan/`, `.git` und `.gitignore` gibt, nie die Erinnerung oder der Git-Status.
+2. **Git:** Fehlt `.git` oder `.gitignore`, schlägt die KI vor, es anzulegen (Plan, Rückfrage). Ist alles da, sagt sie nichts.
+3. **Plan lesen:** Gibt es `@Plan/`, liest sie alle Dateien darin mit Read (Regel *Projektplan*).
+4. **Zählen:** Die KI zählt die Wünsche im Postfach mit `aibos --ticket <paket> --type improvement`, je Paket ein eigener Aufruf. `<paket>` ist im **Konzeptprojekt** (ein Projekt mit `@Package/<paket>/manifest.yaml`) jedes Paket dort, sonst das Paket des aktiven Assistenten, bei einem lokalen Assistenten `local:<name>`. Nur mit aktivem Assistenten oder im Konzeptprojekt; sonst entfällt dieser Handgriff. Der Aufruf steht allein, ohne `cd`, `;`, `&&` oder `|`, sonst lehnt der Host ihn ab. Schlägt das Zählen fehl, sagt sie das in einem Satz und arbeitet weiter.
+5. **Erste Antwort**, in dieser Reihenfolge:
+   1. die Kurzliste, wenn es `@Plan/` gibt; sie kommt immer zuerst, auch wenn danach `improve` übernimmt oder die Nachricht einen Auftrag enthält;
+   2. bei mehr als 0 Wünschen die Zahl in einem Satz, danach der Skill `improve`: im Konzeptprojekt mit „Sammle die Wünsche zu <paket>“, sonst mit „IMPROVED-Modus für <Assistent>“. Ist `improve` nicht verfügbar, entfällt das Angebot. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder;
+   3. die Workflow-Frage bzw. der Einstieg (Abschnitte unten);
+   4. der Auftrag aus der ersten Nachricht, wenn es einen gibt; er gilt.
+
+Beispiel einer ersten Antwort auf „Hallo“ in einer späteren Session, mit Plan und ohne Wünsche:
+
+> **Stand:** Vorhaben Wanderkarte, Spec freigegeben, als Nächstes die Umsetzung.
+> **Offen:** 1. … 5. …, und 2 weitere.
+> **Vorschlag:** die Umsetzung.
+>
+> Hier läuft ein geführter Dialog mit den Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung; auf Wunsch arbeiten wir frei.
+>
+> Frage „Wo steigst du ein?“: Umsetzung (Empfohlen) · Frei arbeiten
 
 ## Zu Beginn eines Vorhabens — Workflow-Frage
 
@@ -50,7 +62,7 @@ Erst nach dem Startup. Ein **neues Vorhaben** beginnt, wenn das Projekt noch kei
 - „Kurz erklären (Empfohlen)“: Die KI gibt die Kurzinformation des Assistenten bzw. des Pakets und fragt dann weiter.
 - „Ja, los geht's“
 
-In einer späteren Session desselben Vorhabens fragt sie nicht wieder.
+Die Frage kommt auch, wenn die erste Nachricht eine Stufe nennt oder einen Auftrag enthält; dann entfällt nur „Wo steigst du ein?“. In einer späteren Session desselben Vorhabens fragt sie nicht wieder.
 
 ## Einstieg — „Wo steigst du ein?“
 
