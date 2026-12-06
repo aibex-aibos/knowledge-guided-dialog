@@ -19,3 +19,4 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 13 | Release-Kandidat `v0.2.0-rc3` | ☑ | Manifest `0.2.0-rc3`, Tag `v0.2.0-rc3` (lokal) |
 | 14 | Korrekturen nach der Abnahme rc3 | ☑ | B9, B19, B20 im Startup (Memo 54) |
 | 15 | Release-Kandidat `v0.2.0-rc4` | ☑ | Manifest `0.2.0-rc4`, Tag `v0.2.0-rc4` (lokal) |
+| 16 | Korrektur nach der Abnahme rc4 | ☑ | B21: erst Kurzliste und Satz als Text, dann `improve` (Memo 56) |
