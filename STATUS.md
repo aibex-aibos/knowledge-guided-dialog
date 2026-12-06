@@ -26,3 +26,4 @@ Implementierungsplan: Konzeptprojekt KRG-Guided-Dialog, Memo 42, freigegeben in 
 | 20 | Korrektur nach Schritt 9 auf rc6 | ☑ | B22: „weiter“ nimmt das angehaltene Paket wieder auf (Memo 61) |
 | 21 | Release-Kandidat `v0.2.0-rc7` | ☑ | Manifest `0.2.0-rc7`, Tag `v0.2.0-rc7` (lokal) |
 | 22 | Korrektur nach Schritt 9 auf rc7 | ☑ | B23: Ende jeder Phase mit Weiter oder Stopp (Memo 63) |
+| 23 | Release-Kandidat `v0.2.0-rc8` | ☑ | Manifest `0.2.0-rc8`, Tag `v0.2.0-rc8` (lokal) |
