@@ -1,6 +1,6 @@
 # knowledge-guided-dialog
 
-Wissenspaket von AIbex AIBOS, Version 0.3.0: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
+Wissenspaket von AIbex AIBOS, Version 0.3.1: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
 
 ## Inhalt
 

@@ -1,9 +1,9 @@
 name: knowledge-guided-dialog
-version: 0.3.0
+version: 0.3.1
 type: knowledge
 description: "Geführter Dialog — Standardform einer geführten Session: Startup mit Plan, Tickets und Git, Basisablauf von Planung bis Wartung mit Phasennummer im Prefix, Regel Weiter mit Führung übernehmen, Rückfragen mit Schaltern, Cleanup am Ende"
 requires:
-  aibos: ">=0.7.1,<0.8"
+  aibos: ">=0.7.1,<1.0"
 contents:
   knowledge: true
 license: Apache-2.0
