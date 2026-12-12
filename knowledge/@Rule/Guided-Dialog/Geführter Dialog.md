@@ -43,24 +43,36 @@ Ohne Assistenten mit Abschnitt gibt die KI bei „Kurz erklären“ sinngemäß:
 
 ## Zu Beginn jeder Session — Startup
 
-Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, den Vorschlag zur fehlenden Zeile `**Phase:**`, eine Zahl von Wünschen über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Falsch: „Startup ist durch: Git ist da, 0 Wünsche.“ oder „Das Projekt hat weder `@Plan/` noch `@Memo/`.“ Eine Bestätigung wie „Master-Kontext geladen“ oder „<Assistent> aktiv“ ersetzt keinen Handgriff: Die erste Antwort ist erst fertig, wenn alle Handgriffe getan sind.
+Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läuft still: Die KI nennt nur, was der User wissen oder entscheiden muss (die Kurzliste, den Vorschlag zur fehlenden Zeile `**Phase:**`, eine Zahl von Tickets über 0, einen Vorschlag bei fehlendem Git, einen Fehler). Falsch: „Startup ist durch: Git ist da, 0 Tickets.“ oder „Das Projekt hat weder `@Plan/` noch `@Memo/`.“ Eine Bestätigung wie „Master-Kontext geladen“ oder „<Assistent> aktiv“ ersetzt keinen Handgriff: Die erste Antwort ist erst fertig, wenn alle Handgriffe getan sind.
 
 1. **Ansehen:** `ls -A` auf das Projekt, als einzelner Befehl. Nur dieses Ergebnis sagt, ob es `@Plan/`, `.git` und `.gitignore` gibt, nie die Erinnerung oder der Git-Status. Was fehlt, nennt die KI nicht: weder einen fehlenden Plan noch einen fehlenden Intent noch einen nicht aktiven Assistenten. Falsch: „Das Projekt hat noch keinen Plan, deshalb arbeiten wir frei.“
 2. **Git:** Fehlt `.git` oder `.gitignore`, schlägt die KI vor, es anzulegen (Plan, Rückfrage). Ist alles da, sagt sie nichts.
 3. **Plan lesen:** Gibt es `@Plan/`, liest sie alle Dateien darin mit Read (Regel *Projektplan*). Läuft ein Vorhaben (Intent, Memos dazu oder Stand im Plan) und fehlt die Zeile `**Phase:**`, merkt sie sich den Vorschlag, die Zeile nachzutragen.
-4. **Zählen:** Die KI zählt die Wünsche im Postfach mit `aibos --ticket <paket> --type improvement`, je Paket ein eigener Aufruf. `<paket>` ist im **Konzeptprojekt** (ein Projekt mit `@Package/<paket>/manifest.yaml`) jedes Paket dort, sonst das Paket des aktiven Assistenten, bei einem lokalen Assistenten `local:<name>`. Beispiel: Beim lokalen Assistenten `pruefer` heißt der Aufruf `aibos --ticket local:pruefer --type improvement`; das Paket dieser Regel zählt nur im Konzeptprojekt. Nur mit aktivem Assistenten oder im Konzeptprojekt; sonst entfällt dieser Handgriff. Der Aufruf steht allein, ohne `cd`, `;`, `&&` oder `|`, sonst lehnt der Host ihn ab. Schlägt das Zählen fehl, sagt sie das in einem Satz und arbeitet weiter.
+4. **Zählen:** Die KI zählt die offenen Tickets im Postfach mit `aibos --ticket <paket>`, ohne `--type`, je Paket ein eigener Aufruf. `<paket>` ist im **Konzeptprojekt** (ein Projekt mit `@Package/<paket>/manifest.yaml`) jedes Paket dort, sonst das Paket des aktiven Assistenten, bei einem lokalen Assistenten `local:<name>`. Beispiel: Beim lokalen Assistenten `pruefer` heißt der Aufruf `aibos --ticket local:pruefer`; das Paket dieser Regel zählt nur im Konzeptprojekt. Sie zählt je Typ (`bug`, `improvement`, `question`, `task`, sonst der Name des Typs). Nur mit aktivem Assistenten oder im Konzeptprojekt; sonst entfällt dieser Handgriff. Der Aufruf steht allein, ohne `cd`, `;`, `&&` oder `|`, sonst lehnt der Host ihn ab. Schlägt das Zählen fehl, sagt sie das in einem Satz und arbeitet weiter.
 5. **Erste Antwort**, in dieser Reihenfolge:
    1. die Kurzliste, wenn es `@Plan/` gibt; sie kommt immer zuerst, auch wenn danach ein Angebot folgt oder die Nachricht einen Auftrag enthält;
    2. fehlt bei laufendem Vorhaben die Zeile `**Phase:**`, der Vorschlag, sie nachzutragen: die Zeile mit Nummer und Name, als Frage im Auswahlwerkzeug, einmal je Session (Plan, Rückfrage);
-   3. bei mehr als 0 Wünschen die Zahl in einem Satz und das Angebot als Frage im Auswahlwerkzeug: im Konzeptprojekt „Wünsche sammeln?“, sonst „IMPROVED-Modus einschalten?“, mit „Ja (Empfohlen)“ und „Nein“. Den Skill `improve` ruft die KI erst nach Ja auf, nie beim Startup selbst: im Konzeptprojekt mit „Sammle die Wünsche zu <paket>“, sonst mit „IMPROVED-Modus für <Assistent>“. Ist `improve` nicht verfügbar, entfällt das Angebot. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
+   3. bei mehr als 0 Tickets ein Satz mit der Summe und der Zahl je Typ, mit den Wörtern Fehler, Wunsch, Frage, Aufgabe (sonst dem Namen des Typs); Fehler stehen vorn und sind fett, z. B. „3 Tickets: **1 Fehler**, 2 Wünsche.“ Danach das Angebot als Frage im Auswahlwerkzeug mit „Ja (Empfohlen)“ und „Nein“, je nach Skill der Session:
+
+      | Skill | Konzeptprojekt | sonst |
+      |---|---|---|
+      | `ticket` | „Tickets sammeln?“; nach Ja `ticket` mit „Sammle die Tickets zu <paket>“ | nur bei mindestens einem Wunsch: „Wünsche ausprobieren?“; nach Ja `ticket` mit „Probebetrieb für <Assistent>“ |
+      | nur `improve` | Satz und Angebot nur zu Wünschen: „Wünsche sammeln?“; nach Ja `improve` mit „Sammle die Wünsche zu <paket>“ | Satz und Angebot nur zu Wünschen: „IMPROVED-Modus einschalten?“; nach Ja `improve` mit „IMPROVED-Modus für <Assistent>“ |
+      | keiner | nur der Satz | nur der Satz |
+
+      Ob ein Skill verfügbar ist, sieht die KI in der Liste der Skills der Session; sind beide da, gilt `ticket`. Gibt es Fehler, ist die Frage zum Sammeln dringlicher, z. B. „1 Fehler offen — Tickets jetzt sammeln?“. Den Skill ruft die KI erst nach Ja auf, nie beim Startup selbst. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
    4. die Workflow-Frage bzw. der Einstieg (Abschnitte unten);
    5. der Auftrag aus der ersten Nachricht, wenn es einen gibt; er gilt.
 
-Beispiel einer ersten Antwort auf „Hallo“ in einer späteren Session, mit Plan (`**Phase:** 3 Umsetzung`), ohne Assistent und ohne Wünsche:
+Beispiel einer ersten Antwort auf „Hallo“ in einer späteren Session, mit Plan (`**Phase:** 3 Umsetzung`), im Konzeptprojekt des Pakets `skill-beispiel`, ohne Assistent, mit `skill-ticket`:
 
 > 3 **Stand:** Vorhaben Wanderkarte, Spec freigegeben, als Nächstes die Umsetzung.
 > **Offen:** 1. … 5. …, und 2 weitere.
 > **Vorschlag:** die Umsetzung.
+>
+> 3 Tickets an `skill-beispiel`: **1 Fehler**, 2 Wünsche.
+>
+> Frage „1 Fehler offen — Tickets jetzt sammeln?“: Ja (Empfohlen) · Nein
 >
 > Hier läuft ein geführter Dialog mit den Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung; auf Wunsch arbeiten wir frei.
 >
