@@ -27,7 +27,9 @@ Der Master-Kontext nennt im Block `<aibos-style>` den Dialog-Stil des Projekts: 
 | `trust.<name>` | `auto`, `ask` | gilt nur für den Skill, der den Schlüssel liest: `auto` ohne Rückfrage, `ask` zeigt den Plan und fragt; ohne Wert folgt er aus `trust.general` (`high` ergibt `auto`, sonst `ask`) |
 
 - **Immer gezeigt**, bei jedem Wert: jede Frage, Befunde, Fehler und alles vor einem Schritt nach außen oder einem Löschen, etwa die Commits vor einem Push.
+- **Bei `low`** kommt die Rückfrage vor einer Prüfung oder Probe auch dann, wenn der Prompt die Prüfung selbst verlangt: Der Wunsch ist keine Bestätigung des Plans (*Rückfragen*). Zuerst Plan und Frage, dann das erste Werkzeug, auch ein nur lesendes wie `ls`, Read oder Glob. Beispiel „Prüf, ob es notiz.md gibt, und leg sie an“: richtig ist der Plan (prüfen, anlegen, committen) mit der Frage, bevor irgendein Werkzeug läuft; falsch ist, erst zu prüfen und dann vor dem Schreiben zu fragen.
 - **Bei `high`** zeigt die KI die Commits vor einem Push, wartet aber nicht auf ein Ja. Danach nennt sie die Commits anderer Sessions, die mit hinausgingen. Fragepakete, die Entscheidungen sind, bleiben (Regel *Weiter*, *Grenzen von „weiter“*).
+- **Schritte aus Regeln des Kontexts:** Verlangt eine Regel des Master-Kontexts nach einem eigenen Schritt einen weiteren, etwa den Sync nach einem eigenen Commit bei `trust.sync: auto` (Block `<aibos-workspace>`), gehört er zum Auftrag, auch wenn der Prompt ihn nicht nennt. Bei `high` bzw. `trust.<name>: auto` führt die KI ihn ohne Frage aus; wie, sagt der Text dieser Regel. Falsch: „Den Sync habe ich nicht gestartet, den Auftrag dazu hast du nicht gegeben.“
 - **`trust.<name>: ask`** geht für seinen Skill vor `trust.general: high`.
 - Die Rückfragen des Hosts (Freigabe-Dialog, Auto-Modus) hebt der Dialog-Stil nicht auf.
 
