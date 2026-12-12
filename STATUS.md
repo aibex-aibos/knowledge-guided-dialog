@@ -6,6 +6,6 @@ Umsetzungsplan: KRG-Guided-Dialog, Memo 119, freigegeben mit Memo 120.
 |---|---|---|---|
 | 1 | `STATUS.md`; `manifest.yaml` auf 0.5.0, `requires.aibos: ">=0.9,<1.0"`, `description` | ☑ | Commit „0.5.0: Start, STATUS.md“ |
 | 2 | Regeln *Rückfragen und Ehrlichkeit*, *Weiter*, *Basisablauf* nach Spec 05 | ☑ | *Dialog-Stil* statt *Schalter*; *Grenzen von „weiter“* mit `low`/`high`; *Ordner* mit `trust.general: high`; kein `yes: an`, `verbose`, „Schalter“ in `knowledge/` |
-| 3 | `README.md` nach Spec 05 | ☐ | |
+| 3 | `README.md` nach Spec 05 | ☑ | Kopf 0.5.0, Tabelle, Voraussetzung AIBOS ≥ 0.9, Abschnitt *Dialog-Stil*; `verbose`/`yes` nur im Satz zum Übergang |
 | 4 | Prüfung mit `anja-pruefen` | ☐ | |
 | 5 | Release-Kandidat `v0.5.0-rc1` (lokal) | ☐ | |

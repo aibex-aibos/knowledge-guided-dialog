@@ -1,6 +1,6 @@
 # knowledge-guided-dialog
 
-Wissenspaket von AIbex AIBOS, Version 0.4.0: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
+Wissenspaket von AIbex AIBOS, Version 0.5.0: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
 
 ## Inhalt
 
@@ -12,11 +12,11 @@ Fünf Regeln in `knowledge/@Rule/Guided-Dialog/`. Sie werden nach dem Holen gela
 | *Basisablauf* | wenn der Mittelteil dem Basisablauf folgt | sechs Stufen, vorausgesetzte Artefakte, Einschieben, ein Vorhaben je Projekt |
 | *Weiter* | immer | Fragepakete Frage für Frage, Führung übernehmen über die Chatzeile, Bedeutung und Grenzen von „weiter“ |
 | *Projektplan* | in Projekten mit `@Plan/` | Plan zuerst lesen, Kurzliste mit höchstens 5 Punkten, Zeile `**Phase:**`, Plan nachführen |
-| *Rückfragen und Ehrlichkeit* | immer | Plan zeigen und fragen, Auswahlwerkzeug, Schalter `verbose` und `yes`, nichts erfinden, Quelle nennen |
+| *Rückfragen und Ehrlichkeit* | immer | Plan zeigen und fragen, Auswahlwerkzeug, Dialog-Stil aus `<aibos-style>` (`output`, `trust.general`, `trust.<name>`), nichts erfinden, Quelle nennen |
 
 ## Voraussetzung
 
-AIBOS ≥ 0.7.1 (für `aibos --ticket`), Vault an AIBOS gebunden. Für Tickets nutzt der Startup den Skill `ticket` (Paket `skill-ticket`, ab 0.2), sonst `improve` (Paket `skill-improve`); ohne beide nennt er nur die Zahl. Am Ende nutzt er `cleanup` (Paket `skill-cleanup`), sonst folgt eine Übergabe von Hand. Alle drei sind optional.
+AIBOS ≥ 0.9 (Dialog-Stil im Block `<aibos-style>`), Vault an AIBOS gebunden. Für Tickets nutzt der Startup den Skill `ticket` (Paket `skill-ticket`, ab 0.2), sonst `improve` (Paket `skill-improve`); ohne beide nennt er nur die Zahl. Am Ende nutzt er `cleanup` (Paket `skill-cleanup`), sonst folgt eine Übergabe von Hand. Alle drei sind optional.
 
 ## Holen
 
@@ -41,16 +41,24 @@ Jede Stufe außer Planung und Wartung setzt das freigegebene Artefakt der vorige
 
 Läuft ein Vorhaben, beginnt jede Antwort mit der Nummer der laufenden Phase, vor jedem anderen Prefix: „3 “ in der Umsetzung, „1.2 🙎🏻‍♀️ “ bei einem Assistenten, der seine Phasen nummeriert. Die Nummer steht im Plan in der Zeile `**Phase:**` direkt unter `**Stand:**`, etwa `**Phase:** 3 Umsetzung`. Im Modus *Frei* und ohne Vorhaben gibt es keine Nummer.
 
-## Schalter
+## Dialog-Stil
 
-Eine Regel `Geführter Dialog — Schalter.md` in `@/@Rule/` eines Masterspace schaltet die Rückfragen um; die Regel, die dem Projekt am nächsten liegt, gilt:
+Wie ausführlich die KI berichtet und wie viel sie fragt, stellt `@/@Style/style.md` eines Masterspace ein (AIBOS ≥ 0.9). Gelesen wird nur `settings:` im Frontmatter; je Schlüssel gilt der Wert, der dem Projekt am nächsten liegt. Der Master-Kontext nennt die geltenden Werte im Block `<aibos-style>`, und die Regel *Rückfragen und Ehrlichkeit* richtet sich danach:
 
+```yaml
+---
+settings:
+  output: standard        # brief | standard | detailed
+  trust.general: standard # low | standard | high
+  trust.sync: ask         # auto | ask
+---
 ```
-verbose: aus
-yes: an
-```
 
-`verbose` (Default an) zeigt Pläne und Einzelheiten. `yes` (Default aus) erlaubt lokale, umkehrbare Schritte ohne Rückfrage; Pushen, Veröffentlichen, Löschen und eine neue Stufe brauchen immer ein eigenes Ja.
+- `output` (Default `standard`): `brief` meldet lokale Schritte kurz, `standard` zeigt Pläne und Einzelheiten, `detailed` dazu Befehle und Zwischenstände.
+- `trust.general` (Default `standard`): `low` fragt auch vor Prüfungen und Proben, `standard` vor jeder schreibenden Handlung, `high` gar nicht, auch nicht vor Push, Veröffentlichen und Löschen; nach einem Push nennt die KI die Commits anderer Sessions, die mit hinausgingen. Entscheidungen wie eine neue Phase bleiben Fragen.
+- `trust.<name>` (`auto` oder `ask`) gilt nur für den Skill, der ihn liest, z. B. `trust.sync` für `/aibos-sync`.
+
+Fragen, Befunde, Fehler und alles vor einem Schritt nach außen zeigt die KI immer. Die Regel `Geführter Dialog — Schalter.md` (`verbose`, `yes`) aus 0.4 und früher liest AIBOS bis v0.10 noch und meldet einen Hinweis; ihre Werte gehören nach `@/@Style/style.md`.
 
 ## Für Assistenten: der Abschnitt „Geführter Dialog“
 
