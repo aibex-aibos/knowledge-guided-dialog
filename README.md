@@ -1,6 +1,6 @@
 # knowledge-guided-dialog
 
-Wissenspaket von AIbex AIBOS, Version 0.3.1: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
+Wissenspaket von AIbex AIBOS, Version 0.4.0: **Geführter Dialog**, die Standardform einer geführten Session: Startup → Mittelteil → Cleanup. Im Mittelteil gilt entweder der Modus *Frei* oder der **Basisablauf**: Planung → Entwurf → Umsetzung → Test → Bereitstellung → Wartung. Jeder Assistent kann die Form mit seinem Inhalt füllen; ohne Assistenten gilt der Inhalt des Pakets.
 
 ## Inhalt
 
@@ -8,7 +8,7 @@ Fünf Regeln in `knowledge/@Rule/Guided-Dialog/`. Sie werden nach dem Holen gela
 
 | Regel | gilt | Inhalt |
 |---|---|---|
-| *Geführter Dialog* | immer; Workflow-Frage und Einstieg bei einem neuen Vorhaben | Startup mit Git, Plan und Tickets; Phasennummer im Prefix; Workflow-Frage; „Wo steigst du ein?“; Cleanup am Ende |
+| *Geführter Dialog* | immer; Workflow-Frage und Einstieg bei einem neuen Vorhaben | Startup mit Git, Plan und Tickets (Fehler zuerst); Phasennummer im Prefix; Workflow-Frage; „Wo steigst du ein?“; Cleanup am Ende |
 | *Basisablauf* | wenn der Mittelteil dem Basisablauf folgt | sechs Stufen, vorausgesetzte Artefakte, Einschieben, ein Vorhaben je Projekt |
 | *Weiter* | immer | Fragepakete Frage für Frage, Führung übernehmen über die Chatzeile, Bedeutung und Grenzen von „weiter“ |
 | *Projektplan* | in Projekten mit `@Plan/` | Plan zuerst lesen, Kurzliste mit höchstens 5 Punkten, Zeile `**Phase:**`, Plan nachführen |
@@ -16,7 +16,7 @@ Fünf Regeln in `knowledge/@Rule/Guided-Dialog/`. Sie werden nach dem Holen gela
 
 ## Voraussetzung
 
-AIBOS ≥ 0.7.1 (für `aibos --ticket`), Vault an AIBOS gebunden. Die Skills `improve` (Paket `skill-improve`) und `cleanup` (Paket `skill-cleanup`) werden genutzt, wenn sie verfügbar sind; ohne sie entfällt das Ticket-Angebot, und am Ende folgt eine Übergabe von Hand.
+AIBOS ≥ 0.7.1 (für `aibos --ticket`), Vault an AIBOS gebunden. Für Tickets nutzt der Startup den Skill `ticket` (Paket `skill-ticket`, ab 0.2), sonst `improve` (Paket `skill-improve`); ohne beide nennt er nur die Zahl. Am Ende nutzt er `cleanup` (Paket `skill-cleanup`), sonst folgt eine Übergabe von Hand. Alle drei sind optional.
 
 ## Holen
 
