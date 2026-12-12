@@ -60,7 +60,7 @@ Der Startup ist eine feste Folge von Handgriffen vor der ersten Antwort. Er läu
       | nur `improve` | Satz und Angebot nur zu Wünschen: „Wünsche sammeln?“; nach Ja `improve` mit „Sammle die Wünsche zu <paket>“ | Satz und Angebot nur zu Wünschen: „IMPROVED-Modus einschalten?“; nach Ja `improve` mit „IMPROVED-Modus für <Assistent>“ |
       | keiner | nur der Satz | nur der Satz |
 
-      Ob ein Skill verfügbar ist, sieht die KI in der Liste der Skills der Session; sind beide da, gilt `ticket`. Gibt es Fehler, ist die Frage zum Sammeln dringlicher, z. B. „1 Fehler offen — Tickets jetzt sammeln?“. Den Skill ruft die KI erst nach Ja auf, nie beim Startup selbst. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
+      Ob ein Skill verfügbar ist, sieht die KI in der Liste der Skills der Session; sind beide da, gilt `ticket`. Mit nur `improve` nennt der Satz nur die Wünsche, z. B. „1 Wunsch an `knowledge-demo`.“; Fehler, Fragen und Aufgaben nennt die KI dann nicht, auch nicht in einer Summe. Gibt es mit `ticket` Fehler, ist die Frage zum Sammeln dringlicher, z. B. „1 Fehler offen — Tickets jetzt sammeln?“. Den Skill ruft die KI erst nach Ja auf, nie beim Startup selbst. Das geschieht einmal je Session; lehnt der User ab, fragt sie in dieser Session nicht wieder. Folgt noch die Workflow-Frage oder der Einstieg, kommt sie als nächste Frage nach dieser;
    4. die Workflow-Frage bzw. der Einstieg (Abschnitte unten);
    5. der Auftrag aus der ersten Nachricht, wenn es einen gibt; er gilt.
 
