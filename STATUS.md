@@ -1,0 +1,11 @@
+# STATUS — knowledge-guided-dialog 0.5.0
+
+Umsetzungsplan: KRG-Guided-Dialog, Memo 119, freigegeben mit Memo 120.
+
+| # | Schritt | Stand | Ergebnis |
+|---|---|---|---|
+| 1 | `STATUS.md`; `manifest.yaml` auf 0.5.0, `requires.aibos: ">=0.9,<1.0"`, `description` | ☑ | Commit „0.5.0: Start, STATUS.md“ |
+| 2 | Regeln *Rückfragen und Ehrlichkeit*, *Weiter*, *Basisablauf* nach Spec 05 | ☐ | |
+| 3 | `README.md` nach Spec 05 | ☐ | |
+| 4 | Prüfung mit `anja-pruefen` | ☐ | |
+| 5 | Release-Kandidat `v0.5.0-rc1` (lokal) | ☐ | |
