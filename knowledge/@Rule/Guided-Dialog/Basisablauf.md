@@ -39,5 +39,5 @@ Jedes Artefakt trägt im Kopf `**Version:** X.Y` und `**Status:** Entwurf | Frei
 
 ## Ordner
 
-- Mit dem Basisablauf legt die KI `@Memo/` und `@Plan/` mit `.gitkeep` an, falls sie fehlen (Plan, Rückfrage, außer mit `yes: an`, Regel *Rückfragen und Ehrlichkeit*). Im Modus *Frei* legt sie keine Ordner an.
+- Mit dem Basisablauf legt die KI `@Memo/` und `@Plan/` mit `.gitkeep` an, falls sie fehlen (Plan, Rückfrage, außer mit `trust.general: high`, Regel *Rückfragen und Ehrlichkeit*). Im Modus *Frei* legt sie keine Ordner an.
 - `@Result/` entsteht in der Umsetzung; sein `.gitkeep` entfällt, sobald `Result.md` angelegt ist.

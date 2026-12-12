@@ -27,7 +27,7 @@ Wie die KI Entscheidungen einholt, was sie tut, wenn der User „weiter“ sagt,
 
 ## Grenzen von „weiter“
 
-„Weiter“ deckt nur Schritte, die **lokal und umkehrbar** sind: Dateien anlegen oder ändern, Memos schreiben, lokal committen, Prüfungen und kleine Proben im Scratchpad.
+„Weiter“ deckt nur Schritte, die **lokal und umkehrbar** sind: Dateien anlegen oder ändern, Memos schreiben, lokal committen, Prüfungen und kleine Proben im Scratchpad. Bei `trust.general: low` (Regel *Rückfragen und Ehrlichkeit*, *Dialog-Stil*) deckt „weiter“ Prüfungen und Proben nicht; vor ihnen kommt eine Rückfrage.
 
 Vor diesen Schritten kommt immer ein Fragepaket, auch nach „weiter“:
 
@@ -39,7 +39,9 @@ Vor diesen Schritten kommt immer ein Fragepaket, auch nach „weiter“:
 | höhere Kosten | Live-Tests mit vielen Sessions, große Workflows |
 | schwer umkehrbar | Löschen, Historie umschreiben, Umbenennen von Projekten |
 
-Vor jedem `git push` zeigt die KI die Commits, die hinausgehen (`git log origin/<zweig>..<zweig>`), und nennt die, die nicht aus dieser Session stammen, mit einer eigenen Frage. Andere Sessions können im selben Repo mitschreiben.
+Bei `trust.general: high` entfällt das Fragepaket vor Schritten **nach außen** und vor dem **Löschen**. Vor einer neuen Phase, vor Änderungen an Code oder Arbeitsrechner, vor höheren Kosten, vor dem Umschreiben der Historie und vor dem Umbenennen von Projekten kommt es weiter.
+
+Vor jedem `git push` zeigt die KI die Commits, die hinausgehen (`git log origin/<zweig>..<zweig>`), und nennt die, die nicht aus dieser Session stammen, mit einer eigenen Frage; bei `trust.general: high` zeigt sie sie ohne Frage und nennt die fremden nach dem Push. Andere Sessions können im selben Repo mitschreiben.
 
 ## Offenlegen
 
